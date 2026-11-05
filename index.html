@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Open in iTerm2</title>
+<style>
+  :root { color-scheme: light dark; }
+  body { font: 15px/1.5 -apple-system, system-ui, sans-serif; max-width: 34rem; margin: 15vh auto; padding: 0 16px; }
+  a.button { display: inline-block; padding: .55em 1.1em; border-radius: 6px; background: #2f6fde; color: #fff; text-decoration: none; }
+  code { word-break: break-all; }
+  .hidden { display: none; }
+</style>
+</head>
+<body>
+<!--
+  Trampoline for iTerm2 Claude session links. Chat apps only make https links
+  clickable, so a shared link points here: <this page>#claude/<session-id>.
+  The id lives in the fragment, which the browser never sends to the server.
+  The page redirects to iterm2://claude?session=<id>; the browser then asks
+  whether to open iTerm2. Host it as-is on any static host (e.g. GitHub Pages)
+  and set the iTerm2 advanced setting claudeSessionLinkBaseURL to its URL.
+-->
+<div id="ok" class="hidden">
+  <h1>Opening Claude session in iTerm2…</h1>
+  <p>If nothing happens, allow your browser to open iTerm2, or click:</p>
+  <p><a id="open" class="button" href="#">Open in iTerm2</a></p>
+  <p>Session: <code id="sid"></code></p>
+  <p>Requires iTerm2 on this Mac with the Claude session link feature.</p>
+</div>
+<div id="bad" class="hidden">
+  <h1>Not a valid Claude session link</h1>
+  <p>Expected <code>#claude/&lt;session-id&gt;</code> after the page address.</p>
+</div>
+<script src="redirect.js"></script>
+</body>
+</html>
