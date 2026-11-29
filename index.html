@@ -14,23 +14,27 @@
 </head>
 <body>
 <!--
-  Trampoline for iTerm2 Claude session links. Chat apps only make https links
-  clickable, so a shared link points here: <this page>#claude/<session-id>.
-  The id lives in the fragment, which the browser never sends to the server.
-  The page redirects to iterm2://claude?session=<id>; the browser then asks
-  whether to open iTerm2. Host it as-is on any static host (e.g. GitHub Pages)
-  and set the iTerm2 advanced setting claudeSessionLinkBaseURL to its URL.
+  Trampoline for iTerm2 links. Chat apps only make https links clickable, so a
+  shared link points here and the target lives in the fragment, which the
+  browser never sends to the server:
+    <this page>#claude/<session-id>   opens a Claude session
+    <this page>#file/<absolute-path>  opens a local file (also #file:///<path>)
+  The page redirects to iterm2://claude?session=<id> or iterm2://open?path=<path>;
+  the browser then asks whether to open iTerm2. Browsers block https pages from
+  navigating to file:///, hence the detour through iTerm2. Host it as-is on any
+  static host (e.g. GitHub Pages) and set the iTerm2 advanced setting
+  claudeSessionLinkBaseURL to its URL.
 -->
 <div id="ok" class="hidden">
-  <h1>Opening Claude session in iTerm2…</h1>
+  <h1>Opening <span id="what"></span> in iTerm2…</h1>
   <p>If nothing happens, allow your browser to open iTerm2, or click:</p>
   <p><a id="open" class="button" href="#">Open in iTerm2</a></p>
-  <p>Session: <code id="sid"></code></p>
-  <p>Requires iTerm2 on this Mac with the Claude session link feature.</p>
+  <p>Target: <code id="sid"></code></p>
+  <p>Requires iTerm2 on this Mac with link support.</p>
 </div>
 <div id="bad" class="hidden">
-  <h1>Not a valid Claude session link</h1>
-  <p>Expected <code>#claude/&lt;session-id&gt;</code> after the page address.</p>
+  <h1>Not a valid link</h1>
+  <p>Expected <code>#claude/&lt;session-id&gt;</code> or <code>#file/&lt;absolute-path&gt;</code> (or <code>#file:///&lt;absolute-path&gt;</code>) after the page address.</p>
 </div>
 <script src="redirect.js"></script>
 </body>
