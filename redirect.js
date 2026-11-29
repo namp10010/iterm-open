@@ -58,6 +58,12 @@
     return { what: 'file', label: path, target: 'iterm2://open?path=' + encodeURIComponent(path) };
   }
 
+  // No fragment: the page was opened directly (e.g. as a local file), not
+  // through a shared link, so explain what it is rather than report an error.
+  if (window.location.hash === '' || window.location.hash === '#') {
+    show('idle');
+    return;
+  }
   var r = route();
   if (!r) {
     show('bad');
